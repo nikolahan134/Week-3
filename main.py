@@ -59,3 +59,9 @@ with gr.Blocks() as demo:
     )
 
 demo.launch()
+
+
+# from src.audio import trascribe
+
+# text = trascribe("Recording.wav")
+# print(text)
