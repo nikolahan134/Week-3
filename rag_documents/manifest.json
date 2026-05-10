@@ -1,0 +1,217 @@
+{
+  "name": "RAG-Only Synthetic Markdown Test Corpus",
+  "version": "2.0",
+  "created_at": "2026-05-10T18:55:58.529833+00:00",
+  "description": "Synthetic Markdown documents and JSONL evaluation questions designed to require retrieval.",
+  "document_count": 26,
+  "query_count": 28,
+  "categories": [
+    "company_policy",
+    "cooking",
+    "engineering",
+    "finance",
+    "health",
+    "hr",
+    "legal",
+    "security",
+    "technical_support",
+    "travel"
+  ],
+  "suggested_k_values": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "recommended_metrics": [
+    "MRR",
+    "nDCG@K",
+    "Recall@K",
+    "Precision@K",
+    "HitRate@K"
+  ],
+  "documents": [
+    {
+      "id": "doc_travel_kyoto_001",
+      "filename": "docs/travel_kyoto_spring_itinerary.md",
+      "category": "travel",
+      "title": "Kyoto Spring Itinerary",
+      "control_label": "K-17 Sakura Relay"
+    },
+    {
+      "id": "doc_engineering_k8s_001",
+      "filename": "docs/engineering_kubernetes_deployments.md",
+      "category": "engineering",
+      "title": "Kubernetes Deployments",
+      "control_label": "K8-22 Rollout Gate"
+    },
+    {
+      "id": "doc_engineering_observability_001",
+      "filename": "docs/engineering_observability_basics.md",
+      "category": "engineering",
+      "title": "Observability Basics",
+      "control_label": "OBS-19 Lantern Trace"
+    },
+    {
+      "id": "doc_engineering_postgres_001",
+      "filename": "docs/engineering_postgres_indexes.md",
+      "category": "engineering",
+      "title": "Postgres Indexes",
+      "control_label": "PG-31 Walnut Index"
+    },
+    {
+      "id": "doc_security_phishing_001",
+      "filename": "docs/security_phishing_awareness.md",
+      "category": "security",
+      "title": "Phishing Awareness",
+      "control_label": "PH-07 Header Kite"
+    },
+    {
+      "id": "doc_security_passwords_001",
+      "filename": "docs/security_password_policy.md",
+      "category": "security",
+      "title": "Password Policy",
+      "control_label": "PW-64 Cedar Vault"
+    },
+    {
+      "id": "doc_security_incident_response_001",
+      "filename": "docs/security_incident_response.md",
+      "category": "security",
+      "title": "Incident Response Checklist",
+      "control_label": "IR-55 Glass Clock"
+    },
+    {
+      "id": "doc_finance_budgeting_001",
+      "filename": "docs/finance_personal_budgeting_basics.md",
+      "category": "finance",
+      "title": "Personal Budgeting Basics",
+      "control_label": "BUD-12 Mint Envelope"
+    },
+    {
+      "id": "doc_finance_index_funds_001",
+      "filename": "docs/finance_index_funds_and_etfs.md",
+      "category": "finance",
+      "title": "Index Funds and ETFs",
+      "control_label": "ETF-88 Orchard Basket"
+    },
+    {
+      "id": "doc_finance_saas_metrics_001",
+      "filename": "docs/finance_saas_metrics.md",
+      "category": "finance",
+      "title": "SaaS Metrics",
+      "control_label": "SaaS-23 Copper Cohort"
+    },
+    {
+      "id": "doc_health_sleep_001",
+      "filename": "docs/health_sleep_hygiene.md",
+      "category": "health",
+      "title": "Sleep Hygiene",
+      "control_label": "SLP-04 Moon Shelf"
+    },
+    {
+      "id": "doc_health_hydration_001",
+      "filename": "docs/health_hydration_guidelines.md",
+      "category": "health",
+      "title": "Hydration Guidelines",
+      "control_label": "HYD-29 River Token"
+    },
+    {
+      "id": "doc_health_first_aid_001",
+      "filename": "docs/health_basic_first_aid.md",
+      "category": "health",
+      "title": "Basic First Aid",
+      "control_label": "FA-16 Green Gauze"
+    },
+    {
+      "id": "doc_cooking_sourdough_001",
+      "filename": "docs/cooking_sourdough_starter.md",
+      "category": "cooking",
+      "title": "Sourdough Starter",
+      "control_label": "SD-73 Rye Compass"
+    },
+    {
+      "id": "doc_cooking_risotto_001",
+      "filename": "docs/cooking_mushroom_risotto.md",
+      "category": "cooking",
+      "title": "Mushroom Risotto",
+      "control_label": "RIS-09 Porcini Bell"
+    },
+    {
+      "id": "doc_cooking_knife_skills_001",
+      "filename": "docs/cooking_basic_knife_skills.md",
+      "category": "cooking",
+      "title": "Basic Knife Skills",
+      "control_label": "KN-44 Maple Claw"
+    },
+    {
+      "id": "doc_hr_onboarding_001",
+      "filename": "docs/hr_remote_onboarding.md",
+      "category": "hr",
+      "title": "Remote Onboarding",
+      "control_label": "HR-11 Welcome Kite"
+    },
+    {
+      "id": "doc_hr_performance_reviews_001",
+      "filename": "docs/hr_performance_reviews.md",
+      "category": "hr",
+      "title": "Performance Reviews",
+      "control_label": "PR-38 Amber Ladder"
+    },
+    {
+      "id": "doc_hr_expense_policy_001",
+      "filename": "docs/hr_expense_policy.md",
+      "category": "hr",
+      "title": "Expense Policy",
+      "control_label": "EXP-25 Violet Receipt"
+    },
+    {
+      "id": "doc_legal_contract_basics_001",
+      "filename": "docs/legal_contract_basics.md",
+      "category": "legal",
+      "title": "Contract Basics",
+      "control_label": "LEG-18 Clause Anchor"
+    },
+    {
+      "id": "doc_legal_privacy_policy_001",
+      "filename": "docs/legal_privacy_policy_overview.md",
+      "category": "legal",
+      "title": "Privacy Policy Overview",
+      "control_label": "PV-70 Glass Harbor"
+    },
+    {
+      "id": "doc_support_reset_password_001",
+      "filename": "docs/technical_support_password_reset.md",
+      "category": "technical_support",
+      "title": "Technical Support Password Reset",
+      "control_label": "SUP-13 Retry Rule"
+    },
+    {
+      "id": "doc_support_vpn_troubleshooting_001",
+      "filename": "docs/technical_support_vpn_troubleshooting.md",
+      "category": "technical_support",
+      "title": "VPN Troubleshooting",
+      "control_label": "VPN-36 Tunnel Finch"
+    },
+    {
+      "id": "doc_support_printer_setup_001",
+      "filename": "docs/technical_support_printer_setup.md",
+      "category": "technical_support",
+      "title": "Printer Setup",
+      "control_label": "PRN-05 Cedar Queue"
+    },
+    {
+      "id": "doc_policy_remote_work_001",
+      "filename": "docs/company_policy_remote_work.md",
+      "category": "company_policy",
+      "title": "Company Remote Work Policy",
+      "control_label": "RW-47 Quiet Window"
+    },
+    {
+      "id": "doc_policy_procurement_001",
+      "filename": "docs/company_policy_procurement.md",
+      "category": "company_policy",
+      "title": "Company Procurement Policy",
+      "control_label": "PROC-34 Nickel Vendor"
+    }
+  ]
+}
