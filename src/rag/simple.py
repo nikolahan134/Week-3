@@ -48,16 +48,35 @@ except FileNotFoundError:
 except json.JSONDecodeError:
     print("Manifest file not a valid json")
 
-loader = DirectoryLoader("rag_documents/docs", glob="*", loader_cls=TextLoader, loader_kwargs={'encoding': 'utf-8'})
-folder_docs=loader.load()
-for doc in folder_docs:
-    file_name = doc.metadata["source"].split('\\')[-1]
+docs_path = BASE_DIR.parent.parent / "rag_documents" / "docs"
 
-    match = next((item for item in data["documents"] if item["filename"] == "docs/" + file_name), None)
+loader = DirectoryLoader(str(docs_path), glob="*", loader_cls=TextLoader, loader_kwargs={'encoding': 'utf-8'})
+folder_docs=loader.load()
+
+manifest_by_filename = {
+    item["filename"]: item
+    for item in data["documents"]
+}
+
+
+for doc in folder_docs:
+    source_path = Path(doc.metadata["source"])
+    file_name = source_path.name
+
+    manifest_key = f"docs/{file_name}"
+    match = manifest_by_filename.get(manifest_key)
+
     if match:
+        doc.metadata["doc_id"] = match["id"]
         doc.metadata["doc_type"] = match["category"]
+        doc.metadata["title"] = match["title"]
+        doc.metadata["filename"] = match["filename"]
     else:
+        doc.metadata["doc_id"] = "unknown"
         doc.metadata["doc_type"] = "unknown"
+        doc.metadata["title"] = file_name
+        doc.metadata["filename"] = manifest_key
+
     documents.append(doc)
 
 print(f'loaded {len(documents)} documents')
@@ -107,9 +126,25 @@ sample_embedding = collection.get(limit=1, include=["embeddings"])["embeddings"]
 dimensions = len(sample_embedding)
 print(f"created vectorstore with {collection.count()} vectors and {dimensions} dimensions")
 
-retriver = vectorstore.as_retriever()
+retriever = vectorstore.as_retriever(search_kwargs={"k": 10})
 
 llm = ChatOpenAI(temperature=0, model_name=MODEL)
+
+def unique_doc_ids_in_order(retrieved_docs):
+    seen = set()
+    doc_ids = []
+
+    for doc in retrieved_docs:
+        doc_id = doc.metadata.get("doc_id")
+
+        if not doc_id or doc_id == "unknown":
+            continue
+
+        if doc_id not in seen:
+            seen.add(doc_id)
+            doc_ids.append(doc_id)
+
+    return doc_ids
 
 SYSTEM_PROMPT_TEMPLATE = """
 You are a knowledgeable, friendly assistant.
@@ -119,14 +154,55 @@ If you don't know the answer, say so.
 Context:
 {context}
 """
+#
+# CHAT VERSION
+#
+# def answer_question(question, history):
+#     docs = retriver.invoke(question)
+#     context = "\n\n".join(doc.page_content for doc in docs)
+#     print("here is context")
+#     print(context)
+#     system_prompt = SYSTEM_PROMPT_TEMPLATE.format(context = context)
+#     response = llm.invoke([SystemMessage(system_prompt), HumanMessage(question)])
+    
+#     return {
+#         "answer": response.content if hasattr(response, "content") else str(response),
+#         "retrieved_doc_ids": unique_doc_ids_in_order(docs),
+#         "contexts": [
+#             doc.page_content
+#             for doc in docs
+#         ],
+#         "raw_metadata": [
+#             doc.metadata
+#             for doc in docs
+#         ],
+#     }
 
-def answer_question(question, history):
-    docs = retriver.invoke(question)
+# gr.ChatInterface(answer_question).launch()
+
+def answer_question(query: str, top_k: int = 10, metadata=None):
+    docs = retriever.invoke(query)
+
+    docs = docs[:top_k]
+
     context = "\n\n".join(doc.page_content for doc in docs)
-    print("here is context")
-    print(context)
-    system_prompt = SYSTEM_PROMPT_TEMPLATE.format(context = context)
-    response = llm.invoke([SystemMessage(system_prompt), HumanMessage(question)])
-    return response.content
 
-gr.ChatInterface(answer_question).launch()
+    system_prompt = SYSTEM_PROMPT_TEMPLATE.format(context=context)
+
+    response = llm.invoke([
+        SystemMessage(content=system_prompt),
+        HumanMessage(content=query),
+    ])
+
+    return {
+        "answer": response.content if hasattr(response, "content") else str(response),
+        "retrieved_doc_ids": unique_doc_ids_in_order(docs),
+        "contexts": [
+            doc.page_content
+            for doc in docs
+        ],
+        "raw_metadata": [
+            doc.metadata
+            for doc in docs
+        ],
+    }

@@ -1,18 +1,21 @@
 {
-  "name": "RAG-Only Synthetic Markdown Test Corpus",
-  "version": "2.0",
-  "created_at": "2026-05-10T18:55:58.529833+00:00",
-  "description": "Synthetic Markdown documents and JSONL evaluation questions designed to require retrieval.",
-  "document_count": 26,
-  "query_count": 28,
+  "name": "Generated Synthetic Markdown RAG Test Corpus",
+  "version": "1.0",
+  "created_at": "2026-05-10T19:08:01.588095+00:00",
+  "description": "Synthetic Markdown documents and JSONL query judgments for testing RAG retrieval workflows. Facts are fictional and intentionally not answerable without retrieval.",
+  "seed": 42,
+  "document_count": 36,
+  "query_count": 40,
   "categories": [
     "company_policy",
     "cooking",
     "engineering",
     "finance",
     "health",
+    "history",
     "hr",
     "legal",
+    "science",
     "security",
     "technical_support",
     "travel"
@@ -32,186 +35,220 @@
   ],
   "documents": [
     {
-      "id": "doc_travel_kyoto_001",
-      "filename": "docs/travel_kyoto_spring_itinerary.md",
+      "id": "doc_company_policy_001",
+      "filename": "docs/company_policy_hybrid_work_exception_rules.md",
+      "category": "company_policy",
+      "title": "Hybrid Work Exception Rules"
+    },
+    {
+      "id": "doc_company_policy_002",
+      "filename": "docs/company_policy_customer_data_handling_policy.md",
+      "category": "company_policy",
+      "title": "Customer Data Handling Policy"
+    },
+    {
+      "id": "doc_company_policy_003",
+      "filename": "docs/company_policy_internal_equipment_loan_policy.md",
+      "category": "company_policy",
+      "title": "Internal Equipment Loan Policy"
+    },
+    {
+      "id": "doc_engineering_004",
+      "filename": "docs/engineering_orchid_deployment_runbook.md",
+      "category": "engineering",
+      "title": "Orchid Deployment Runbook"
+    },
+    {
+      "id": "doc_engineering_005",
+      "filename": "docs/engineering_borealis_logging_standard.md",
+      "category": "engineering",
+      "title": "Borealis Logging Standard"
+    },
+    {
+      "id": "doc_engineering_006",
+      "filename": "docs/engineering_nimbus_database_migration_notes.md",
+      "category": "engineering",
+      "title": "Nimbus Database Migration Notes"
+    },
+    {
+      "id": "doc_technical_support_007",
+      "filename": "docs/technical_support_account_recovery_flow.md",
+      "category": "technical_support",
+      "title": "Account Recovery Flow"
+    },
+    {
+      "id": "doc_technical_support_008",
+      "filename": "docs/technical_support_payment_failure_troubleshooting.md",
+      "category": "technical_support",
+      "title": "Payment Failure Troubleshooting"
+    },
+    {
+      "id": "doc_technical_support_009",
+      "filename": "docs/technical_support_api_throttle_error_guide.md",
+      "category": "technical_support",
+      "title": "API Throttle Error Guide"
+    },
+    {
+      "id": "doc_security_010",
+      "filename": "docs/security_phishing_drill_response.md",
+      "category": "security",
+      "title": "Phishing Drill Response"
+    },
+    {
+      "id": "doc_security_011",
+      "filename": "docs/security_endpoint_encryption_checklist.md",
+      "category": "security",
+      "title": "Endpoint Encryption Checklist"
+    },
+    {
+      "id": "doc_security_012",
+      "filename": "docs/security_privileged_access_review.md",
+      "category": "security",
+      "title": "Privileged Access Review"
+    },
+    {
+      "id": "doc_finance_013",
+      "filename": "docs/finance_vendor_invoice_approval_rules.md",
+      "category": "finance",
+      "title": "Vendor Invoice Approval Rules"
+    },
+    {
+      "id": "doc_finance_014",
+      "filename": "docs/finance_quarterly_budget_reforecast_guide.md",
+      "category": "finance",
+      "title": "Quarterly Budget Reforecast Guide"
+    },
+    {
+      "id": "doc_finance_015",
+      "filename": "docs/finance_subscription_revenue_exception_notes.md",
+      "category": "finance",
+      "title": "Subscription Revenue Exception Notes"
+    },
+    {
+      "id": "doc_hr_016",
+      "filename": "docs/hr_new_hire_buddy_program.md",
+      "category": "hr",
+      "title": "New Hire Buddy Program"
+    },
+    {
+      "id": "doc_hr_017",
+      "filename": "docs/hr_performance_calibration_process.md",
+      "category": "hr",
+      "title": "Performance Calibration Process"
+    },
+    {
+      "id": "doc_hr_018",
+      "filename": "docs/hr_interview_panel_rubric.md",
+      "category": "hr",
+      "title": "Interview Panel Rubric"
+    },
+    {
+      "id": "doc_legal_019",
+      "filename": "docs/legal_mutual_nda_playbook.md",
+      "category": "legal",
+      "title": "Mutual NDA Playbook"
+    },
+    {
+      "id": "doc_legal_020",
+      "filename": "docs/legal_beta_agreement_approval_notes.md",
+      "category": "legal",
+      "title": "Beta Agreement Approval Notes"
+    },
+    {
+      "id": "doc_legal_021",
+      "filename": "docs/legal_employment_offer_clause_guide.md",
+      "category": "legal",
+      "title": "Employment Offer Clause Guide"
+    },
+    {
+      "id": "doc_travel_022",
+      "filename": "docs/travel_fictional_city_field_visit_plan.md",
       "category": "travel",
-      "title": "Kyoto Spring Itinerary",
-      "control_label": "K-17 Sakura Relay"
+      "title": "Fictional City Field Visit Plan"
     },
     {
-      "id": "doc_engineering_k8s_001",
-      "filename": "docs/engineering_kubernetes_deployments.md",
-      "category": "engineering",
-      "title": "Kubernetes Deployments",
-      "control_label": "K8-22 Rollout Gate"
+      "id": "doc_travel_023",
+      "filename": "docs/travel_winter_road_safety_memo.md",
+      "category": "travel",
+      "title": "Winter Road Safety Memo"
     },
     {
-      "id": "doc_engineering_observability_001",
-      "filename": "docs/engineering_observability_basics.md",
-      "category": "engineering",
-      "title": "Observability Basics",
-      "control_label": "OBS-19 Lantern Trace"
+      "id": "doc_travel_024",
+      "filename": "docs/travel_conference_travel_packing_guide.md",
+      "category": "travel",
+      "title": "Conference Travel Packing Guide"
     },
     {
-      "id": "doc_engineering_postgres_001",
-      "filename": "docs/engineering_postgres_indexes.md",
-      "category": "engineering",
-      "title": "Postgres Indexes",
-      "control_label": "PG-31 Walnut Index"
-    },
-    {
-      "id": "doc_security_phishing_001",
-      "filename": "docs/security_phishing_awareness.md",
-      "category": "security",
-      "title": "Phishing Awareness",
-      "control_label": "PH-07 Header Kite"
-    },
-    {
-      "id": "doc_security_passwords_001",
-      "filename": "docs/security_password_policy.md",
-      "category": "security",
-      "title": "Password Policy",
-      "control_label": "PW-64 Cedar Vault"
-    },
-    {
-      "id": "doc_security_incident_response_001",
-      "filename": "docs/security_incident_response.md",
-      "category": "security",
-      "title": "Incident Response Checklist",
-      "control_label": "IR-55 Glass Clock"
-    },
-    {
-      "id": "doc_finance_budgeting_001",
-      "filename": "docs/finance_personal_budgeting_basics.md",
-      "category": "finance",
-      "title": "Personal Budgeting Basics",
-      "control_label": "BUD-12 Mint Envelope"
-    },
-    {
-      "id": "doc_finance_index_funds_001",
-      "filename": "docs/finance_index_funds_and_etfs.md",
-      "category": "finance",
-      "title": "Index Funds and ETFs",
-      "control_label": "ETF-88 Orchard Basket"
-    },
-    {
-      "id": "doc_finance_saas_metrics_001",
-      "filename": "docs/finance_saas_metrics.md",
-      "category": "finance",
-      "title": "SaaS Metrics",
-      "control_label": "SaaS-23 Copper Cohort"
-    },
-    {
-      "id": "doc_health_sleep_001",
-      "filename": "docs/health_sleep_hygiene.md",
+      "id": "doc_health_025",
+      "filename": "docs/health_office_wellness_challenge.md",
       "category": "health",
-      "title": "Sleep Hygiene",
-      "control_label": "SLP-04 Moon Shelf"
+      "title": "Office Wellness Challenge"
     },
     {
-      "id": "doc_health_hydration_001",
-      "filename": "docs/health_hydration_guidelines.md",
+      "id": "doc_health_026",
+      "filename": "docs/health_hydration_reminder_program.md",
       "category": "health",
-      "title": "Hydration Guidelines",
-      "control_label": "HYD-29 River Token"
+      "title": "Hydration Reminder Program"
     },
     {
-      "id": "doc_health_first_aid_001",
-      "filename": "docs/health_basic_first_aid.md",
+      "id": "doc_health_027",
+      "filename": "docs/health_sleep_reset_pilot.md",
       "category": "health",
-      "title": "Basic First Aid",
-      "control_label": "FA-16 Green Gauze"
+      "title": "Sleep Reset Pilot"
     },
     {
-      "id": "doc_cooking_sourdough_001",
-      "filename": "docs/cooking_sourdough_starter.md",
+      "id": "doc_science_028",
+      "filename": "docs/science_greenhouse_lab_observation_log.md",
+      "category": "science",
+      "title": "Greenhouse Lab Observation Log"
+    },
+    {
+      "id": "doc_science_029",
+      "filename": "docs/science_river_sensor_field_notes.md",
+      "category": "science",
+      "title": "River Sensor Field Notes"
+    },
+    {
+      "id": "doc_science_030",
+      "filename": "docs/science_soil_sample_classification_guide.md",
+      "category": "science",
+      "title": "Soil Sample Classification Guide"
+    },
+    {
+      "id": "doc_cooking_031",
+      "filename": "docs/cooking_cafeteria_soup_rotation.md",
       "category": "cooking",
-      "title": "Sourdough Starter",
-      "control_label": "SD-73 Rye Compass"
+      "title": "Cafeteria Soup Rotation"
     },
     {
-      "id": "doc_cooking_risotto_001",
-      "filename": "docs/cooking_mushroom_risotto.md",
+      "id": "doc_cooking_032",
+      "filename": "docs/cooking_fermentation_batch_notes.md",
       "category": "cooking",
-      "title": "Mushroom Risotto",
-      "control_label": "RIS-09 Porcini Bell"
+      "title": "Fermentation Batch Notes"
     },
     {
-      "id": "doc_cooking_knife_skills_001",
-      "filename": "docs/cooking_basic_knife_skills.md",
+      "id": "doc_cooking_033",
+      "filename": "docs/cooking_knife_skills_workshop_plan.md",
       "category": "cooking",
-      "title": "Basic Knife Skills",
-      "control_label": "KN-44 Maple Claw"
+      "title": "Knife Skills Workshop Plan"
     },
     {
-      "id": "doc_hr_onboarding_001",
-      "filename": "docs/hr_remote_onboarding.md",
-      "category": "hr",
-      "title": "Remote Onboarding",
-      "control_label": "HR-11 Welcome Kite"
+      "id": "doc_history_034",
+      "filename": "docs/history_archive_exhibit_planning_notes.md",
+      "category": "history",
+      "title": "Archive Exhibit Planning Notes"
     },
     {
-      "id": "doc_hr_performance_reviews_001",
-      "filename": "docs/hr_performance_reviews.md",
-      "category": "hr",
-      "title": "Performance Reviews",
-      "control_label": "PR-38 Amber Ladder"
+      "id": "doc_history_035",
+      "filename": "docs/history_museum_audio_guide_draft.md",
+      "category": "history",
+      "title": "Museum Audio Guide Draft"
     },
     {
-      "id": "doc_hr_expense_policy_001",
-      "filename": "docs/hr_expense_policy.md",
-      "category": "hr",
-      "title": "Expense Policy",
-      "control_label": "EXP-25 Violet Receipt"
-    },
-    {
-      "id": "doc_legal_contract_basics_001",
-      "filename": "docs/legal_contract_basics.md",
-      "category": "legal",
-      "title": "Contract Basics",
-      "control_label": "LEG-18 Clause Anchor"
-    },
-    {
-      "id": "doc_legal_privacy_policy_001",
-      "filename": "docs/legal_privacy_policy_overview.md",
-      "category": "legal",
-      "title": "Privacy Policy Overview",
-      "control_label": "PV-70 Glass Harbor"
-    },
-    {
-      "id": "doc_support_reset_password_001",
-      "filename": "docs/technical_support_password_reset.md",
-      "category": "technical_support",
-      "title": "Technical Support Password Reset",
-      "control_label": "SUP-13 Retry Rule"
-    },
-    {
-      "id": "doc_support_vpn_troubleshooting_001",
-      "filename": "docs/technical_support_vpn_troubleshooting.md",
-      "category": "technical_support",
-      "title": "VPN Troubleshooting",
-      "control_label": "VPN-36 Tunnel Finch"
-    },
-    {
-      "id": "doc_support_printer_setup_001",
-      "filename": "docs/technical_support_printer_setup.md",
-      "category": "technical_support",
-      "title": "Printer Setup",
-      "control_label": "PRN-05 Cedar Queue"
-    },
-    {
-      "id": "doc_policy_remote_work_001",
-      "filename": "docs/company_policy_remote_work.md",
-      "category": "company_policy",
-      "title": "Company Remote Work Policy",
-      "control_label": "RW-47 Quiet Window"
-    },
-    {
-      "id": "doc_policy_procurement_001",
-      "filename": "docs/company_policy_procurement.md",
-      "category": "company_policy",
-      "title": "Company Procurement Policy",
-      "control_label": "PROC-34 Nickel Vendor"
+      "id": "doc_history_036",
+      "filename": "docs/history_trade_route_teaching_packet.md",
+      "category": "history",
+      "title": "Trade Route Teaching Packet"
     }
   ]
 }
