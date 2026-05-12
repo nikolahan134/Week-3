@@ -6,3 +6,5 @@ venv/
 ENV/
 __pycache__/
 *.pyc
+/chunks.db
+/chunksV2.db

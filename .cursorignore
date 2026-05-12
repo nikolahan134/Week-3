@@ -2,3 +2,5 @@ venv/
 .venv/
 env/
 ENV/
+/chunks.db
+/chunksV2.db
