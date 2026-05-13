@@ -44,8 +44,3 @@ The next scheduled review month is **January**.
 
 The review checklist identifier is **RV-GCN-517**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about COO-CEE-336, EX-MWE-823, RV-GCN-517, Tomas Ivek, Cedar Hall, or the phrase "red folder pause".

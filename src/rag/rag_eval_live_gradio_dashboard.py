@@ -120,7 +120,8 @@ def call_my_rag_llm(query: str, top_k: int = 10, metadata: Optional[Dict[str, An
 
 # If you prefer to import your function from another file, uncomment this and
 # set RAG_FUNCTION = imported_function.
-from simple import answer_question
+# from basic_rag_with_langchain import answer_question
+from advanced_rag_techniques import answer_question
 # RAG_FUNCTION = answer_question
 RAG_FUNCTION: Callable[..., Any] = answer_question
 

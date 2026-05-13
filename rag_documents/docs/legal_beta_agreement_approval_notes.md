@@ -43,9 +43,3 @@ Records related to this process must be retained for **37 days**.
 The next scheduled review month is **September**.
 
 The review checklist identifier is **RV-UIQ-600**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about LEG-IJT-315, EX-WKG-803, RV-UIQ-600, Jonas Vey, Room K-17, or the phrase "lantern before ladder".

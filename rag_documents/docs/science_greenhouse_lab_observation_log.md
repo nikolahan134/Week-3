@@ -43,9 +43,3 @@ Records related to this process must be retained for **37 days**.
 The next scheduled review month is **March**.
 
 The review checklist identifier is **RV-CYH-788**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about SCI-VCJ-627, EX-VUT-443, RV-CYH-788, Kara Voss, Room K-17, or the phrase "lantern before ladder".

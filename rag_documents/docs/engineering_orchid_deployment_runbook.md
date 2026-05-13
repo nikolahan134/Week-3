@@ -44,8 +44,3 @@ The next scheduled review month is **June**.
 
 The review checklist identifier is **RV-DMI-564**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about ENG-BVH-891, EX-JCH-987, RV-DMI-564, Mateo Ilric, Blue Annex, or the phrase "north-window exception".

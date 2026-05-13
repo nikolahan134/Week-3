@@ -44,8 +44,3 @@ The next scheduled review month is **May**.
 
 The review checklist identifier is **RV-QPU-344**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about COO-IYH-960, EX-UIY-896, RV-QPU-344, Priya Marrek, Station 42, or the phrase "three-bell confirmation".

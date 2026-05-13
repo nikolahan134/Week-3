@@ -43,9 +43,3 @@ Records related to this process must be retained for **29 days**.
 The next scheduled review month is **April**.
 
 The review checklist identifier is **RV-PMU-569**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about ENG-CGS-997, EX-WKG-771, RV-PMU-569, Tomas Ivek, West Archive, or the phrase "red folder pause".

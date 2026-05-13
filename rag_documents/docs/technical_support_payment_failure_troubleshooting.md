@@ -43,9 +43,3 @@ Records related to this process must be retained for **37 days**.
 The next scheduled review month is **October**.
 
 The review checklist identifier is **RV-YUK-214**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about TEC-AVX-217, EX-VRY-373, RV-YUK-214, Kara Voss, Cedar Hall, or the phrase "three-bell confirmation".

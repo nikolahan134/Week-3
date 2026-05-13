@@ -43,9 +43,3 @@ Records related to this process must be retained for **61 days**.
 The next scheduled review month is **October**.
 
 The review checklist identifier is **RV-ELY-265**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about TEC-DUJ-961, EX-UQT-303, RV-ELY-265, Kara Voss, Cedar Hall, or the phrase "quiet river rule".

@@ -43,9 +43,3 @@ Records related to this process must be retained for **89 days**.
 The next scheduled review month is **September**.
 
 The review checklist identifier is **RV-DEU-263**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about TEC-HEQ-605, EX-CYB-981, RV-DEU-263, Mateo Ilric, Maple Wing, or the phrase "harbor-first review".

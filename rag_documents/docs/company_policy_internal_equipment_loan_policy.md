@@ -44,8 +44,4 @@ The next scheduled review month is **November**.
 
 The review checklist identifier is **RV-BXO-649**.
 
-## Notes for Evaluators
 
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about COM-CMD-467, EX-LTI-926, RV-BXO-649, Owen Caldor, Blue Annex, or the phrase "maple lock sequence".

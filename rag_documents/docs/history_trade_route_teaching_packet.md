@@ -44,8 +44,3 @@ The next scheduled review month is **April**.
 
 The review checklist identifier is **RV-ATE-344**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about HIS-YUB-872, EX-AHG-959, RV-ATE-344, Tomas Ivek, Blue Annex, or the phrase "three-bell confirmation".

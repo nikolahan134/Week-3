@@ -43,9 +43,3 @@ Records related to this process must be retained for **46 days**.
 The next scheduled review month is **April**.
 
 The review checklist identifier is **RV-FZW-210**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about TRA-ZNZ-785, EX-XZH-373, RV-FZW-210, Mira Solen, Maple Wing, or the phrase "harbor-first review".

@@ -43,9 +43,3 @@ Records related to this process must be retained for **61 days**.
 The next scheduled review month is **April**.
 
 The review checklist identifier is **RV-MNR-865**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about COO-YSM-588, EX-ALJ-871, RV-MNR-865, Nadia Rusk, North Atrium, or the phrase "red folder pause".

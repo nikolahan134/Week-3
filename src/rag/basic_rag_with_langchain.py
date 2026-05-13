@@ -154,31 +154,6 @@ If you don't know the answer, say so.
 Context:
 {context}
 """
-#
-# CHAT VERSION
-#
-# def answer_question(question, history):
-#     docs = retriver.invoke(question)
-#     context = "\n\n".join(doc.page_content for doc in docs)
-#     print("here is context")
-#     print(context)
-#     system_prompt = SYSTEM_PROMPT_TEMPLATE.format(context = context)
-#     response = llm.invoke([SystemMessage(system_prompt), HumanMessage(question)])
-    
-#     return {
-#         "answer": response.content if hasattr(response, "content") else str(response),
-#         "retrieved_doc_ids": unique_doc_ids_in_order(docs),
-#         "contexts": [
-#             doc.page_content
-#             for doc in docs
-#         ],
-#         "raw_metadata": [
-#             doc.metadata
-#             for doc in docs
-#         ],
-#     }
-
-# gr.ChatInterface(answer_question).launch()
 
 def answer_question(query: str, top_k: int = 10, metadata=None):
     docs = retriever.invoke(query)

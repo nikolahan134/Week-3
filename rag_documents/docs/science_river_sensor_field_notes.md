@@ -43,9 +43,3 @@ Records related to this process must be retained for **31 days**.
 The next scheduled review month is **February**.
 
 The review checklist identifier is **RV-WMP-509**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about SCI-YCO-524, EX-USG-835, RV-WMP-509, Owen Caldor, Glasshouse B, or the phrase "north-window exception".

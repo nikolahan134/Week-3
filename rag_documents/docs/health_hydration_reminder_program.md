@@ -44,8 +44,3 @@ The next scheduled review month is **September**.
 
 The review checklist identifier is **RV-DXJ-619**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about HEA-LNC-780, EX-KTK-779, RV-DXJ-619, Kara Voss, Harbor Lab, or the phrase "double stamp method".

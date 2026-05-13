@@ -43,9 +43,3 @@ Records related to this process must be retained for **74 days**.
 The next scheduled review month is **November**.
 
 The review checklist identifier is **RV-OVQ-672**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about SCI-BRH-968, EX-DOE-920, RV-OVQ-672, Priya Marrek, Station 42, or the phrase "harbor-first review".

@@ -44,8 +44,3 @@ The next scheduled review month is **March**.
 
 The review checklist identifier is **RV-OTS-202**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about HR-VUJ-568, EX-KYC-109, RV-OTS-202, Lina Brecht, Room K-17, or the phrase "quiet river rule".

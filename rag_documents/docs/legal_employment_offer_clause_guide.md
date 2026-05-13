@@ -43,9 +43,3 @@ Records related to this process must be retained for **29 days**.
 The next scheduled review month is **November**.
 
 The review checklist identifier is **RV-RAD-177**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about LEG-UIF-859, EX-ORW-537, RV-RAD-177, Mira Solen, Room K-17, or the phrase "red folder pause".

@@ -43,9 +43,3 @@ Records related to this process must be retained for **17 days**.
 The next scheduled review month is **June**.
 
 The review checklist identifier is **RV-OSI-928**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about COM-RGW-765, EX-WRN-325, RV-OSI-928, Kara Voss, North Atrium, or the phrase "double stamp method".

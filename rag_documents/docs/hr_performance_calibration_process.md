@@ -44,8 +44,3 @@ The next scheduled review month is **April**.
 
 The review checklist identifier is **RV-BTC-529**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about HR-VHM-222, EX-SHS-708, RV-BTC-529, Jonas Vey, Blue Annex, or the phrase "north-window exception".

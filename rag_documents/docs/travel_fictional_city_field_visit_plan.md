@@ -44,8 +44,3 @@ The next scheduled review month is **March**.
 
 The review checklist identifier is **RV-DLY-673**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about TRA-LZB-466, EX-GVH-782, RV-DLY-673, Priya Marrek, West Archive, or the phrase "red folder pause".

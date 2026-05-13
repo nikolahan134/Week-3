@@ -44,8 +44,3 @@ The next scheduled review month is **February**.
 
 The review checklist identifier is **RV-OET-646**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about HIS-KVV-917, EX-MXF-960, RV-OET-646, Eli Fen, Delta Studio, or the phrase "double stamp method".

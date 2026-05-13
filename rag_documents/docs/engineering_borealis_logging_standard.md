@@ -44,8 +44,3 @@ The next scheduled review month is **January**.
 
 The review checklist identifier is **RV-MIU-804**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about ENG-TUF-646, EX-XHF-573, RV-MIU-804, Sana Vel, Blue Annex, or the phrase "lantern before ladder".

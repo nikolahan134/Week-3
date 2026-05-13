@@ -44,8 +44,4 @@ The next scheduled review month is **February**.
 
 The review checklist identifier is **RV-XRC-704**.
 
-## Notes for Evaluators
 
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about COM-XIH-328, EX-EXD-792, RV-XRC-704, Sana Vel, North Atrium, or the phrase "north-window exception".

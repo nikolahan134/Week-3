@@ -44,8 +44,3 @@ The next scheduled review month is **November**.
 
 The review checklist identifier is **RV-CYR-884**.
 
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about SEC-BHS-180, EX-CXP-935, RV-CYR-884, Tomas Ivek, Harbor Lab, or the phrase "three-bell confirmation".

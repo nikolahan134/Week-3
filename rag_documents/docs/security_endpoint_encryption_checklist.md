@@ -43,9 +43,3 @@ Records related to this process must be retained for **53 days**.
 The next scheduled review month is **April**.
 
 The review checklist identifier is **RV-MVU-482**.
-
-## Notes for Evaluators
-
-This document contains fictional values that should not be answerable from general knowledge.
-
-A retrieval system should locate this document when asked about SEC-GRY-847, EX-WGW-419, RV-MVU-482, Kara Voss, Delta Studio, or the phrase "quiet river rule".
