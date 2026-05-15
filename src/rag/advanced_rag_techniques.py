@@ -12,7 +12,7 @@ import os
 import importlib
 # import plotly.graph_objects as go
 
-MODEL_OLLAMA = "llama3.2:3b"
+MODEL_OLLAMA = "llama3.2:latest"
 MODEL_GPT = "gpt-4.1-nano"
 DB_NAME = "chunksV2.db"
 AVERAGE_CHUNK_SIZE = 100
@@ -193,25 +193,74 @@ def get_chunks_and_rerank(question):
         {"role": "user", "content": user_prompt},
     ]
     response = ollama_client.beta.chat.completions.parse(model=MODEL_OLLAMA, messages=messages, response_format=RankOrder)
-    order = response.choices[0].message.parsed.order
-    return [chunks[i - 1] for i in order]
+    try:
+        order = response.choices[0].message.parsed.order
+    except Exception:
+        return chunks
 
+    safe_order = []
+    seen = set()
+
+    for i in order:
+        try:
+            i = int(i)
+        except Exception:
+            continue
+
+        # Model should return 1-based chunk IDs: 1, 2, 3...
+        if 1 <= i <= len(chunks) and i not in seen:
+            safe_order.append(i)
+            seen.add(i)
+
+    reranked = [chunks[i - 1] for i in safe_order]
+
+    # Add any missing chunks at the end, preserving original retrieval order
+    for idx, chunk in enumerate(chunks, start=1):
+        if idx not in seen:
+            reranked.append(chunk)
+
+    return reranked
 ###We will rewrite user question to better sute our database
 def rewrite_query(question):
-    message = f"""
-        You are in a conversation with a user, answering questions.
-        You are about to look up information in a Knowledge Base to answer the user's question.
+    question = str(question or "").strip()
 
-        And this is the user's question:
+    if not question:
+        return ""
+
+    system_prompt = """
+        You rewrite user questions into short search queries for a knowledge base.
+        Return only the rewritten search query.
+        Do not explain.
+        """
+
+    user_prompt = f"""
+        Original question:
         {question}
 
-        Respond only with a single, refined question that you will use to search the Knowledge Base.
-        It should be a VERY short specific question most likely to surface content. Focus on the question details.
-        Don't mention the company name unless it's a general question about the company.
-        IMPORTANT: Respond ONLY with the knowledgebase query, nothing else.
+        Rewrite it as a very short, specific search query.
+        Keep important codes, names, numbers, and phrases.
         """
-    response = ollama_client(model=MODEL_OLLAMA, messages=[{"role": "system", "content": message}])
-    return response.choices[0].message.content
+
+    try:
+        response = ollama_client.chat.completions.create(
+            model=MODEL_OLLAMA,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            temperature=0,
+        )
+
+        rewritten = response.choices[0].message.content
+        rewritten = str(rewritten or "").strip()
+
+        if not rewritten:
+            return question
+
+        return rewritten
+
+    except Exception:
+        return question
 
 def unique_doc_ids_in_order(retrieved_docs):
     seen = set()
@@ -250,7 +299,7 @@ def answer_question(query: str, top_k: int = 10, metadata=None):
     response = ollama_client.chat.completions.create(model=MODEL_OLLAMA, messages=[{"role":"system", "content": system_prompt}, {"role": "user", "content": query}])
 
     return {
-        "answer": response.content if hasattr(response, "content") else str(response),
+        "answer": response.choices[0].message.content,
         "retrieved_doc_ids": unique_doc_ids_in_order(chunks),
         "contexts": [
             doc.page_content

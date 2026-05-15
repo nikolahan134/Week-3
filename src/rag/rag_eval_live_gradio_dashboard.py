@@ -409,8 +409,7 @@ def run_live_evaluation(
     top_k: int,
     queries_df: pd.DataFrame,
     doc_texts: Dict[str, str],
-    progress: Optional[gr.Progress] = None,
-) -> pd.DataFrame:
+):
     if not run_name.strip():
         run_name = time.strftime("run_%Y%m%d_%H%M%S")
 
@@ -425,18 +424,11 @@ def run_live_evaluation(
     rows = []
     total = len(work_df)
 
-    if progress is not None:
-        progress(0, desc=f"Starting evaluation: 0/{total}")
-
     for idx, (_, qrow) in enumerate(work_df.iterrows(), start=1):
         query = str(qrow.get("query", ""))
         qid = str(qrow.get("query_id", ""))
 
-        if progress is not None:
-            progress(
-                (idx - 1) / max(total, 1),
-                desc=f"Testing {idx}/{total}: {qid}",
-            )
+        yield f"Running query {idx}/{total}: `{qid}`", pd.DataFrame(rows)
 
         metadata = qrow.to_dict()
         metadata["_doc_texts"] = doc_texts
@@ -449,6 +441,7 @@ def run_live_evaluation(
             raw_result = call_rag_function(query, top_k, metadata)
         except Exception:
             error = traceback.format_exc(limit=3)
+            print(error)
 
         measured_ms = (time.perf_counter() - start) * 1000
 
@@ -469,16 +462,9 @@ def run_live_evaluation(
             }
         )
 
-        if progress is not None:
-            progress(
-                idx / max(total, 1),
-                desc=f"Finished {idx}/{total}: {qid}",
-            )
+        yield f"Completed {idx}/{total}: `{qid}`", pd.DataFrame(rows)
 
-    if progress is not None:
-        progress(1, desc=f"Evaluation complete: {total}/{total}")
-
-    return pd.DataFrame(rows)
+    yield f"Evaluation complete ✅ {total}/{total}", pd.DataFrame(rows)
 
 def save_run_results(results_df: pd.DataFrame, run_name: str) -> str:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -631,27 +617,62 @@ def build_app():
             ]
         )
 
-    def run_tests(run_name, max_queries, category, top_k, progress=gr.Progress()):
-        results = run_live_evaluation(
+    def run_tests(run_name, max_queries, category, top_k):
+        yield (
+            "Starting evaluation...",
+            None, None, pd.DataFrame(), None, None, None,
+            gr.update(), "", gr.update(), gr.update()
+        )
+
+        results = pd.DataFrame()
+
+        for status, partial_results in run_live_evaluation(
             run_name=run_name,
             max_queries=int(max_queries or 0),
             category=category,
             top_k=int(top_k or max(k_values)),
             queries_df=queries_df,
             doc_texts=doc_texts,
-            progress=progress,
-        )
+        ):
+            results = partial_results
+
+            yield (
+                status,
+                None,
+                None,
+                display_df(results, 180),
+                None,
+                None,
+                None,
+                gr.update(),
+                "",
+                gr.update(),
+                gr.update(),
+            )
+
         overall, by_category, detail = evaluate_results(results, queries_df, k_values)
         save_path = save_run_results(results, str(results["run_name"].iloc[0]))
-        state.update({"results_df": results, "overall": overall, "by_category": by_category, "detail": detail, "last_saved": save_path})
+
+        state.update({
+            "results_df": results,
+            "overall": overall,
+            "by_category": by_category,
+            "detail": detail,
+            "last_saved": save_path,
+        })
+
         metric = choose_default_metric(overall, k_values)
         metric_choices = [c for c in overall.columns if c not in ["run_name", "AvgLatencyMs"]]
+
         detail_cols = [
             "run_name", "query_id", "category", "difficulty", "query", "expected_docs", "retrieved_docs",
             "first_relevant_rank", "missed", "gold_answer", "answer", "latency_ms", "error",
         ] + [c for c in detail.columns if c == "MRR" or c.startswith("Recall@") or c.startswith("nDCG@")]
+
         detail_cols = [c for c in detail_cols if c in detail.columns]
-        return (
+
+        yield (
+            "Evaluation complete ✅",
             display_df(overall, 100),
             display_df(by_category, 100),
             display_df(detail[detail_cols], 180),
@@ -794,6 +815,7 @@ def build_app():
                 category = gr.Dropdown(label="Category", choices=category_choices, value="All")
                 max_queries = gr.Number(label="Max queries, 0 = all", value=0, precision=0)
             run_btn = gr.Button("Run evaluation using RAG_FUNCTION", variant="primary")
+            progress_text = gr.Markdown("Not started")
             saved_path = gr.Markdown()
 
         with gr.Tab("Load previous runs"):
@@ -838,6 +860,7 @@ def build_app():
             exported = gr.File(label="Exported files", file_count="multiple")
 
         run_outputs = [
+            progress_text,
             overall_table,
             category_table,
             detail_table,

@@ -108,3 +108,4 @@ RAG_FUNCTION = answer_question
 
 ## In the project root you need to add .env file and set OPENAI_API_KEY property with apropriate value so all funciton using openai models will work
 ## Database (chunksV2.db) is already created, you dont need to run advanced_rag_techniques.py, unless you change files in docs folder, embedding model or database. 
+## RAG evaluation has also produces .jsonl files with results
